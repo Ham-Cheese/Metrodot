@@ -1,0 +1,91 @@
+[gd_scene load_steps=14 format=3 uid="uid://b84614umpd6l1"]
+
+[ext_resource type="PackedScene" uid="uid://bc70622jh8wgw" path="res://scenes/entities/entity.tscn" id="1_n87ok"]
+[ext_resource type="Script" uid="uid://cuyejoghx687l" path="res://scenes/entities/drone.gd" id="2_0tq5o"]
+[ext_resource type="Texture2D" uid="uid://brbybbdwd8ykl" path="res://graphics/entities/drone.png" id="2_xcp44"]
+[ext_resource type="Shader" uid="uid://cfcl7l5yl3in" path="res://shaders/flash.tres" id="3_0tq5o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0tq5o"]
+radius = 7.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6vf5s"]
+shader = ExtResource("3_0tq5o")
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/Progress = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vf5s"]
+atlas = ExtResource("2_xcp44")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in55t"]
+atlas = ExtResource("2_xcp44")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvif6"]
+atlas = ExtResource("2_xcp44")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0gm0"]
+atlas = ExtResource("2_xcp44")
+region = Rect2(96, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yxefg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vf5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_in55t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvif6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0gm0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n87ok"]
+radius = 126.66886
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xcp44"]
+radius = 27.850725
+
+[node name="Drone" groups=["Enemies"] instance=ExtResource("1_n87ok")]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("2_0tq5o")
+
+[node name="Collision" parent="." index="0"]
+shape = SubResource("CircleShape2D_0tq5o")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." index="2"]
+material = SubResource("ShaderMaterial_6vf5s")
+sprite_frames = SubResource("SpriteFrames_yxefg")
+autoplay = "default"
+frame_progress = 0.7176421
+
+[node name="PlayerDetectionArea" type="Area2D" parent="." index="3"]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetectionArea" index="0"]
+shape = SubResource("CircleShape2D_n87ok")
+
+[node name="CollisionDetectionArea" type="Area2D" parent="." index="4"]
+scale = Vector2(0.80665976, -0.030598985)
+collision_layer = 16
+collision_mask = 23
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionDetectionArea" index="0"]
+position = Vector2(0, 32.680847)
+scale = Vector2(0.44511592, -11.845855)
+shape = SubResource("CircleShape2D_xcp44")
+
+[connection signal="body_entered" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_entered"]
+[connection signal="body_exited" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_exited"]
+[connection signal="body_entered" from="CollisionDetectionArea" to="." method="_on_collision_detection_area_body_entered"]

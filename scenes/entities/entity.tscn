@@ -1,7 +1,18 @@
-[gd_scene format=3 uid="uid://bc70622jh8wgw"]
+[gd_scene load_steps=3 format=3 uid="uid://bc70622jh8wgw"]
+
+[ext_resource type="Script" uid="uid://uaks7tx3j5v0" path="res://scenes/entities/entity.gd" id="1_wcjeu"]
+[ext_resource type="AudioStream" uid="uid://caod1xps35iqf" path="res://audio/hit.ogg" id="2_o12gi"]
 
 [node name="Entity" type="CharacterBody2D"]
+script = ExtResource("1_wcjeu")
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 
 [node name="Timers" type="Node2D" parent="."]
+
+[node name="InvulTimer" type="Timer" parent="Timers"]
+wait_time = 0.4
+one_shot = true
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_o12gi")

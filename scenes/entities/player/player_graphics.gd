@@ -2,6 +2,10 @@ extends Node2D
 
 @onready var y_offset = get_parent().y_offset
 
+func dash_particles(direction):
+	$DashParticles.process_material.set('direction', direction)
+	$DashParticles.restart()
+
 func update_legs(direction, on_floor, ducking):
 	# Flip
 	if direction.x:

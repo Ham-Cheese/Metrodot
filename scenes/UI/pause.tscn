@@ -1,0 +1,279 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwmdbgf20y6yf"]
+
+[ext_resource type="Script" uid="uid://b0acjk433dwqr" path="res://scenes/UI/pause.gd" id="1_tnhvy"]
+[ext_resource type="FontFile" uid="uid://b3n1i2qm7wbik" path="res://fonts/RetroByte.ttf" id="2_xr3kq"]
+
+[node name="Pause" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_tnhvy")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.44705883)
+
+[node name="Pause" type="CanvasLayer" parent="."]
+
+[node name="Title" type="MarginContainer" parent="Pause"]
+z_index = 1
+z_as_relative = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -137.5
+offset_right = 137.5
+offset_bottom = 163.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_top = 75
+
+[node name="Label" type="Label" parent="Pause/Title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 100
+text = "Paused"
+
+[node name="Center" type="MarginContainer" parent="Pause"]
+z_index = 1
+z_as_relative = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -58.0
+offset_right = 175.0
+offset_bottom = 207.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button Container" type="VBoxContainer" parent="Pause/Center"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+
+[node name="Continue" type="Button" parent="Pause/Center/Button Container"]
+custom_minimum_size = Vector2(350, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 75
+text = "Continue"
+
+[node name="Controls" type="Button" parent="Pause/Center/Button Container"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 75
+text = "Controls"
+
+[node name="Quit" type="Button" parent="Pause/Center/Button Container"]
+custom_minimum_size = Vector2(350, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 75
+text = "Quit"
+
+[node name="Controls" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Title" type="MarginContainer" parent="Controls"]
+z_index = 1
+z_as_relative = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -162.5
+offset_right = 162.5
+offset_bottom = 163.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_top = 75
+
+[node name="Label" type="Label" parent="Controls/Title"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 100
+text = "Controls"
+
+[node name="Center" type="MarginContainer" parent="Controls"]
+z_index = 1
+z_as_relative = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -186.5
+offset_top = -420.0
+offset_right = 186.5
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+
+[node name="Controls Container" type="VBoxContainer" parent="Controls/Center"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+
+[node name="Walk" type="HBoxContainer" parent="Controls/Center/Controls Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="Controls/Center/Controls Container/Walk"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 60
+text = "Walking"
+
+[node name="Label2" type="Label" parent="Controls/Center/Controls Container/Walk"]
+z_index = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 60
+text = "WASD"
+
+[node name="ColorRect" type="ColorRect" parent="Controls/Center/Controls Container/Walk/Label2"]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = -27.0
+offset_right = 87.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34228873, 0.31118774, 0.38671875, 1)
+
+[node name="Jump" type="HBoxContainer" parent="Controls/Center/Controls Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="Controls/Center/Controls Container/Jump"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 60
+text = "Jump"
+
+[node name="Label2" type="Label" parent="Controls/Center/Controls Container/Jump"]
+z_index = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 60
+text = "Space"
+
+[node name="ColorRect" type="ColorRect" parent="Controls/Center/Controls Container/Jump/Label2"]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = -27.0
+offset_right = 87.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34228873, 0.31118774, 0.38671875, 1)
+
+[node name="Shoot" type="HBoxContainer" parent="Controls/Center/Controls Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 55
+
+[node name="Label" type="Label" parent="Controls/Center/Controls Container/Shoot"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 60
+text = "Shoot"
+
+[node name="Label2" type="Label" parent="Controls/Center/Controls Container/Shoot"]
+z_index = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 60
+text = "LMB"
+
+[node name="ColorRect" type="ColorRect" parent="Controls/Center/Controls Container/Shoot/Label2"]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = -27.0
+offset_right = 87.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34228873, 0.31118774, 0.38671875, 1)
+
+[node name="Dash" type="HBoxContainer" parent="Controls/Center/Controls Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 55
+
+[node name="Label" type="Label" parent="Controls/Center/Controls Container/Dash"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 60
+text = "Dash"
+
+[node name="Label2" type="Label" parent="Controls/Center/Controls Container/Dash"]
+z_index = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 60
+text = "Shift"
+
+[node name="ColorRect" type="ColorRect" parent="Controls/Center/Controls Container/Dash/Label2"]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = -27.0
+offset_right = 87.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34228873, 0.31118774, 0.38671875, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Back" type="Button" parent="Controls/Center/Controls Container"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xr3kq")
+theme_override_font_sizes/font_size = 75
+text = "Back
+"
+
+[connection signal="pressed" from="Pause/Center/Button Container/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Pause/Center/Button Container/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="Pause/Center/Button Container/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Controls/Center/Controls Container/Back" to="." method="_on_back_pressed"]

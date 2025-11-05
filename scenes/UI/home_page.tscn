@@ -1,0 +1,80 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqv15i2rv8ubg"]
+
+[ext_resource type="FontFile" uid="uid://b3n1i2qm7wbik" path="res://fonts/RetroByte.ttf" id="1_bhq1a"]
+[ext_resource type="Script" uid="uid://bc0hd1vplsaja" path="res://scenes/UI/ui.gd" id="1_yfoja"]
+
+[node name="Home Page" type="CanvasLayer"]
+script = ExtResource("1_yfoja")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19658804, 0.06866455, 0.29296875, 1)
+
+[node name="Title" type="MarginContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_top = 75
+
+[node name="Label" type="Label" parent="Title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_bhq1a")
+theme_override_font_sizes/font_size = 150
+text = "Full Knight"
+
+[node name="Center" type="MarginContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -265.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(156.5, 3.75)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_bottom = 40
+
+[node name="Button Container" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="Play" type="Button" parent="Center/Button Container"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_bhq1a")
+theme_override_font_sizes/font_size = 75
+text = "Play"
+
+[node name="Controls" type="Button" parent="Center/Button Container"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_bhq1a")
+theme_override_font_sizes/font_size = 75
+text = "Controls"
+
+[node name="Quit" type="Button" parent="Center/Button Container"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_bhq1a")
+theme_override_font_sizes/font_size = 75
+text = "Quit"
+
+[connection signal="pressed" from="Center/Button Container/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Center/Button Container/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="Center/Button Container/Quit" to="." method="_on_quit_pressed"]

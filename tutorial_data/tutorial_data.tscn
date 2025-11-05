@@ -894,6 +894,7 @@ energy = 0.897673
 texture = ExtResource("5_wbvyd")
 
 [node name="PlayerAnimation" type="Node2D" parent="."]
+visible = false
 
 [node name="Legs" type="AnimatedSprite2D" parent="PlayerAnimation"]
 sprite_frames = SubResource("SpriteFrames_lopsr")
@@ -921,7 +922,6 @@ parameters/Shotgun/blend_position = Vector2(0, 0)
 script = SubResource("GDScript_vlm3b")
 
 [node name="SoldierAnimation" type="Node2D" parent="."]
-visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="SoldierAnimation"]
 libraries = {

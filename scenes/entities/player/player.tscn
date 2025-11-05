@@ -1,23 +1,50 @@
-[gd_scene load_steps=7 format=3 uid="uid://b75j88f5sx25w"]
+[gd_scene load_steps=12 format=3 uid="uid://b75j88f5sx25w"]
 
 [ext_resource type="PackedScene" uid="uid://bc70622jh8wgw" path="res://scenes/entities/entity.tscn" id="1_3xfb3"]
 [ext_resource type="Script" uid="uid://dk2qfenkxhdl7" path="res://scenes/entities/player/player.gd" id="2_yrl14"]
 [ext_resource type="Texture2D" uid="uid://clgaqns85oxlp" path="res://graphics/guns/crosshair.png" id="4_42nxq"]
 [ext_resource type="Script" uid="uid://c76ehumuwwp8d" path="res://scenes/entities/player/crosshair.gd" id="5_5u6hq"]
+[ext_resource type="Texture2D" uid="uid://djbe8xgpgw7dj" path="res://graphics/guns/projectiles/explosion2.png" id="6_8akj5"]
 [ext_resource type="PackedScene" uid="uid://jsfxilwj6msr" path="res://scenes/entities/player/player_graphics.tscn" id="6_bj7e2"]
+[ext_resource type="PackedScene" uid="uid://byagtrvn72nyh" path="res://scenes/entities/player/health_circle.tscn" id="7_bj7e2"]
+[ext_resource type="AudioStream" uid="uid://c1vllheackocx" path="res://audio/dash.wav" id="8_1murt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1murt"]
 radius = 3.7499995
 height = 29.999998
 
-[node name="Player" instance=ExtResource("1_3xfb3")]
-position = Vector2(0, 4.999999)
-scale = Vector2(0.8, 0.8)
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_bj7e2"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1murt"]
+particle_flag_disable_z = true
+initial_velocity_min = 200.0
+initial_velocity_max = 280.0
+gravity = Vector3(0, 0, 0)
+anim_speed_min = 0.29999998
+anim_speed_max = 1.99
+
+[node name="Player" groups=["Player"] instance=ExtResource("1_3xfb3")]
 collision_layer = 2
 collision_mask = 13
 script = ExtResource("2_yrl14")
+speed = 200
+climb_speed = 100
+acceleration = 700
+friction = 900
 dash_strength = 500
 dash_cooldown = 0.75
+jump_strength = 300
+gun_jump_strength = 180
+gravity = 600
+terminal_velocity = 500
+crosshair_distance = 20
+ak_cooldown = 0.5
+shotgun_cooldown = 1.2
+rocket_cooldown = 1.5
 metadata/_edit_vertical_guides_ = [-17.0]
 metadata/_edit_horizontal_guides_ = [16.0]
 
@@ -27,7 +54,7 @@ shape = SubResource("CapsuleShape2D_1murt")
 
 [node name="Camera" type="Camera2D" parent="." index="1"]
 position = Vector2(1, -6.25)
-zoom = Vector2(5, 5)
+zoom = Vector2(3.5, 3.5)
 
 [node name="Timers" parent="." index="2"]
 position = Vector2(0, -2.25)
@@ -43,6 +70,15 @@ one_shot = true
 [node name="DashCooldown" type="Timer" parent="Timers" index="2"]
 one_shot = true
 
+[node name="AKReload" type="Timer" parent="Timers" index="3"]
+one_shot = true
+
+[node name="ShotgunReload" type="Timer" parent="Timers" index="4"]
+one_shot = true
+
+[node name="RocketReload" type="Timer" parent="Timers" index="5"]
+one_shot = true
+
 [node name="Sprite" parent="." index="3" instance=ExtResource("6_bj7e2")]
 position = Vector2(2.2737368e-13, -7.5)
 
@@ -51,3 +87,17 @@ position = Vector2(0, -4.999999)
 scale = Vector2(0.24999999, 0.24999999)
 texture = ExtResource("4_42nxq")
 script = ExtResource("5_5u6hq")
+
+[node name="ShotgunExplosion" type="GPUParticles2D" parent="." index="5"]
+material = SubResource("CanvasItemMaterial_bj7e2")
+emitting = false
+texture = ExtResource("6_8akj5")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_1murt")
+
+[node name="Health Circle" parent="." index="6" instance=ExtResource("7_bj7e2")]
+
+[node name="DashSFX" type="AudioStreamPlayer2D" parent="." index="8"]
+stream = ExtResource("8_1murt")

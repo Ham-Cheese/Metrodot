@@ -1,0 +1,81 @@
+[gd_scene load_steps=13 format=3 uid="uid://oxkf5dguix18"]
+
+[ext_resource type="Texture2D" uid="uid://1ggfv63s4dgp" path="res://graphics/guns/projectiles/bomb.png" id="1_mw36y"]
+[ext_resource type="Script" uid="uid://botbihnj2uwm6" path="res://scenes/projectiles/explosion.gd" id="2_5l78t"]
+[ext_resource type="AudioStream" uid="uid://ds6h4m4hw53qf" path="res://audio/explosion_medium.wav" id="3_lbule"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5l78t"]
+atlas = ExtResource("1_mw36y")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbule"]
+atlas = ExtResource("1_mw36y")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvjf5"]
+atlas = ExtResource("1_mw36y")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pn0yx"]
+atlas = ExtResource("1_mw36y")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a36qc"]
+atlas = ExtResource("1_mw36y")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5kae"]
+atlas = ExtResource("1_mw36y")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oaqas"]
+atlas = ExtResource("1_mw36y")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3w2tr"]
+atlas = ExtResource("1_mw36y")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t3ham"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5l78t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbule")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvjf5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pn0yx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a36qc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5kae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oaqas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3w2tr")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Explosion" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_t3ham")
+autoplay = "default"
+frame = 7
+frame_progress = 1.0
+script = ExtResource("2_5l78t")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_lbule")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

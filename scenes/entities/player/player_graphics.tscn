@@ -1,8 +1,14 @@
-[gd_scene load_steps=77 format=3 uid="uid://jsfxilwj6msr"]
+[gd_scene load_steps=81 format=3 uid="uid://jsfxilwj6msr"]
 
 [ext_resource type="Script" uid="uid://celim17e4krj6" path="res://scenes/entities/player/player_graphics.gd" id="1_52a76"]
 [ext_resource type="Texture2D" uid="uid://dh4cvrwqfclfg" path="res://graphics/entities/player.png" id="1_op2wc"]
+[ext_resource type="Shader" uid="uid://cfcl7l5yl3in" path="res://shaders/flash.tres" id="2_d0xfk"]
 [ext_resource type="Script" uid="uid://ch4w5ptumsoat" path="res://scenes/entities/player/animation_tree.gd" id="3_ex240"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7v6w3"]
+shader = ExtResource("2_d0xfk")
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/Progress = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dkxfd"]
 atlas = ExtResource("1_op2wc")
@@ -103,6 +109,11 @@ animations = [{
 "name": &"run",
 "speed": 10.0
 }]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ka23a"]
+shader = ExtResource("2_d0xfk")
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/Progress = 0.0
 
 [sub_resource type="Animation" id="Animation_mbmsh"]
 length = 0.001
@@ -675,15 +686,29 @@ states/Start/position = Vector2(190, 100)
 transitions = ["Start", "AK", SubResource("AnimationNodeStateMachineTransition_d0xfk"), "AK", "Shotgun", SubResource("AnimationNodeStateMachineTransition_7v6w3"), "Shotgun", "Rocket", SubResource("AnimationNodeStateMachineTransition_o3ble"), "Rocket", "AK", SubResource("AnimationNodeStateMachineTransition_syqqr"), "Shotgun", "AK", SubResource("AnimationNodeStateMachineTransition_scwn3"), "Rocket", "Shotgun", SubResource("AnimationNodeStateMachineTransition_mvxnn"), "AK", "Rocket", SubResource("AnimationNodeStateMachineTransition_bpxcs")]
 graph_offset = Vector2(-148, 0)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d0xfk"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 16, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 10.0
+initial_velocity_min = 110.0
+initial_velocity_max = 160.0
+gravity = Vector3(0, 98, 0)
+scale_min = 2.0
+scale_max = 20.0
+
 [node name="PlayerGraphics" type="Node2D"]
 script = ExtResource("1_52a76")
 
 [node name="Legs" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_7v6w3")
 sprite_frames = SubResource("SpriteFrames_52a76")
 animation = &"run"
 autoplay = "idle"
 
 [node name="Torso" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_ka23a")
 texture = ExtResource("1_op2wc")
 hframes = 8
 vframes = 10
@@ -700,3 +725,10 @@ parameters/AK/blend_position = Vector2(0, 0.5)
 parameters/Rocket/blend_position = Vector2(0, 0)
 parameters/Shotgun/blend_position = Vector2(0, 0)
 script = ExtResource("3_ex240")
+
+[node name="DashParticles" type="GPUParticles2D" parent="."]
+emitting = false
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.6
+process_material = SubResource("ParticleProcessMaterial_d0xfk")

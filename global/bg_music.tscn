@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bikexorr3xmuw"]
+
+[ext_resource type="Script" uid="uid://bkfm3ud8mdf5n" path="res://global/bg_music.gd" id="1_geno6"]
+[ext_resource type="AudioStream" uid="uid://c7hmrbkx1yg1h" path="res://audio/music.mp3" id="1_uyyk6"]
+
+[node name="BGMusic" type="Node"]
+script = ExtResource("1_geno6")
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(952, 535)
+stream = ExtResource("1_uyyk6")
+volume_db = -11.177
+autoplay = true
+max_distance = 4096.0
+attenuation = 0.005336103

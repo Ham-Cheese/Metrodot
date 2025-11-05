@@ -1,0 +1,202 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqgvtsev003rp"]
+
+[ext_resource type="Script" uid="uid://bc0hd1vplsaja" path="res://scenes/UI/ui.gd" id="1_djm0g"]
+[ext_resource type="FontFile" uid="uid://b3n1i2qm7wbik" path="res://fonts/RetroByte.ttf" id="2_ocscq"]
+
+[node name="Controls" type="CanvasLayer"]
+script = ExtResource("1_djm0g")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19607843, 0.07058824, 0.29411766, 1)
+
+[node name="Title" type="MarginContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_top = 75
+
+[node name="Label" type="Label" parent="Title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 100
+text = "Controls"
+
+[node name="Center" type="MarginContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -186.0
+offset_top = -430.0
+offset_right = 187.0
+offset_bottom = -59.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+
+[node name="Controls Container" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+
+[node name="Walk" type="HBoxContainer" parent="Center/Controls Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="Center/Controls Container/Walk"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 60
+text = "Walking"
+
+[node name="Label2" type="Label" parent="Center/Controls Container/Walk"]
+z_index = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 60
+text = "WASD"
+
+[node name="ColorRect" type="ColorRect" parent="Center/Controls Container/Walk/Label2"]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = -27.0
+offset_right = 87.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34228873, 0.31118774, 0.38671875, 1)
+
+[node name="Jump" type="HBoxContainer" parent="Center/Controls Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="Center/Controls Container/Jump"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 60
+text = "Jump"
+
+[node name="Label2" type="Label" parent="Center/Controls Container/Jump"]
+z_index = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 60
+text = "Space"
+
+[node name="ColorRect" type="ColorRect" parent="Center/Controls Container/Jump/Label2"]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = -27.0
+offset_right = 87.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34228873, 0.31118774, 0.38671875, 1)
+
+[node name="Shoot" type="HBoxContainer" parent="Center/Controls Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 55
+
+[node name="Label" type="Label" parent="Center/Controls Container/Shoot"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 60
+text = "Shoot"
+
+[node name="Label2" type="Label" parent="Center/Controls Container/Shoot"]
+z_index = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 60
+text = "LMB"
+
+[node name="ColorRect" type="ColorRect" parent="Center/Controls Container/Shoot/Label2"]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = -27.0
+offset_right = 87.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34228873, 0.31118774, 0.38671875, 1)
+
+[node name="Dash" type="HBoxContainer" parent="Center/Controls Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 55
+
+[node name="Label" type="Label" parent="Center/Controls Container/Dash"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 60
+text = "Dash"
+
+[node name="Label2" type="Label" parent="Center/Controls Container/Dash"]
+z_index = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 60
+text = "Shift"
+
+[node name="ColorRect" type="ColorRect" parent="Center/Controls Container/Dash/Label2"]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = -27.0
+offset_right = 87.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34228873, 0.31118774, 0.38671875, 1)
+
+[node name="Back" type="Button" parent="Center/Controls Container"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ocscq")
+theme_override_font_sizes/font_size = 75
+text = "Back
+"
+
+[connection signal="pressed" from="Center/Controls Container/Back" to="." method="_on_back_pressed"]

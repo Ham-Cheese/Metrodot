@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://b6u11orccp4n8"]
+
+[ext_resource type="Script" uid="uid://bcsg2mask82s" path="res://scenes/objects/death_zone.gd" id="1_womhb"]
+
+[node name="Death Zone" type="Area2D"]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("1_womhb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
